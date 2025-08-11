@@ -1,0 +1,20 @@
+target/
+**/target/
+
+# Maven/IDE
+.mvn/
+.idea/
+.project
+.classpath
+.settings/
+*.iml
+
+# Java / Build
+*.class
+*.log
+*.DS_Store
+*.swp
+*.swo
+
+# OS
+Thumbs.db
