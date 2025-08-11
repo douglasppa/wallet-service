@@ -21,7 +21,7 @@
         </dependency>
         <dependency>
             <groupId>com.douglas</groupId>
-            <artifactId>wallet-persistence</artifactId>
+            <artifactId>wallet-application</artifactId>
             <version>0.1.0-SNAPSHOT</version>
         </dependency>
 

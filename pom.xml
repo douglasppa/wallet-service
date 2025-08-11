@@ -14,6 +14,7 @@
         <module>wallet-core</module>
         <module>wallet-persistence</module>
         <module>wallet-api</module>
+        <module>wallet-application</module>
     </modules>
 
     <properties>
