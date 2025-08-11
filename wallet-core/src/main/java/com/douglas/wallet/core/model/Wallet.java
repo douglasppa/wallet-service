@@ -72,4 +72,20 @@ public final class Wallet {
     public Instant getUpdatedAt() { return updatedAt; }
 
     public void setVersion(long version) { this.version = version; }
+
+    /**
+     * Factory for reconstituting a Wallet from persistence.
+     * Keeps invariants and timestamps coming from the database.
+     */
+    public static Wallet reconstitute(
+            java.util.UUID id,
+            java.util.UUID ownerId,
+            String currency,
+            java.math.BigDecimal balance,
+            long version,
+            java.time.Instant createdAt,
+            java.time.Instant updatedAt
+    ) {
+        return new Wallet(id, ownerId, currency, balance, version, createdAt, updatedAt);
+    }
 }
