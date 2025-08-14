@@ -57,6 +57,16 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <mainClass>com.douglas.wallet.WalletApiApplication</mainClass>
+                </configuration>
             </plugin>
             <!-- Module POM: instrument tests and produce per-module report -->
             <plugin>

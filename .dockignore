@@ -1,0 +1,18 @@
+# build artifacts
+target
+*/target
+!.mvn/wrapper/maven-wrapper.jar
+
+# VCS / IDE
+.git
+.gitignore
+.idea
+.vscode
+**/*.iml
+
+# OS junk
+**/.DS_Store
+Thumbs.db
+
+# misc
+node_modules

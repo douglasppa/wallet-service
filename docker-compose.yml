@@ -1,7 +1,7 @@
 services:
-  postgres:
+  db:
     image: postgres:16-alpine
-    container_name: wallet-postgres
+    container_name: wallet-db
     environment:
       POSTGRES_DB: wallet
       POSTGRES_USER: wallet
@@ -12,8 +12,46 @@ services:
       test: ["CMD-SHELL", "pg_isready -U wallet -d wallet"]
       interval: 5s
       timeout: 3s
-      retries: 10
+      retries: 20
     volumes:
-      - dbdata:/var/lib/postgresql/data
+      - db-data:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: wallet-service-api:dev
+    container_name: wallet-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Spring Boot datasource
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/wallet
+      SPRING_DATASOURCE_USERNAME: wallet
+      SPRING_DATASOURCE_PASSWORD: wallet
+
+      # Keep schema managed by Flyway and validate mappings
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+      SPRING_FLYWAY_ENABLED: "true"
+
+      # Expose minimal actuator endpoints
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: "health,info"
+
+      # App port (must match Dockerfile EXPOSE)
+      SERVER_PORT: "8080"
+    ports:
+      - "8080:8080"
+    # Harden a bit (works because Spring writes to /tmp)
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep -q '\"status\":\"UP\"' || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
+
 volumes:
-  dbdata:
+  db-data:
